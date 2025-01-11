@@ -10,12 +10,10 @@ include_directories( ${Boost_INCLUDE_DIR} )
 
 
 
-add_library(Cli Main.cpp
-                Command.cpp
+add_library(Cli Command.cpp
                 Context.cpp
                 Connection.cpp
                 Shell.cpp)
-
 
 
 target_include_directories(
@@ -23,3 +21,11 @@ target_include_directories(
     PUBLIC ../../include/cli
 )
 
+add_executable(CliMain Main.cpp)
+
+target_include_directories(
+    CliMain
+    PUBLIC ../../include/cli
+)
+
+target_link_libraries(CliMain PUBLIC Cli)
