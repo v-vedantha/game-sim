@@ -91,7 +91,7 @@ class Board {
      *
      * @return A vector of cards on the board.
      */
-    std::vector<Card> getCards();
+    std::vector<Card> getCards() const;
 
     friend std::ostream &operator<<(std::ostream &os, const Board &board);
 };

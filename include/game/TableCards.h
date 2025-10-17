@@ -5,6 +5,7 @@
 #include "HoleCards.h"
 #include "PlayerId.h"
 #include "WinningProbabilities.h"
+#include <unordered_map>
 
 /**
  * @brief Table cards represents all the cards in a game of poker. This includes
@@ -52,7 +53,7 @@ class TableCards {
      * simulation.
      * @return WinningProbabilities
      */
-    WinningProbabilities winningProbabilities(std::mt19937 &rng);
+    WinningProbabilities winningProbabilities(std::mt19937 &rng) const;
 
     /**
      * @brief Once all the cards have been dealt, this function can be called to

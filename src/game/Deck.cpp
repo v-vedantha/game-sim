@@ -2,6 +2,7 @@
 #include "Card.h"
 #include <algorithm>
 #include <random>
+#include <stdexcept>
 
 Deck::Deck() {
     // Build the deck using all 52 possible cards.

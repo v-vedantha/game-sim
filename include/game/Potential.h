@@ -1,3 +1,4 @@
+#pragma once
 #include "Card.h"
 #include "Strength.h"
 #include <map>

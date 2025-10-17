@@ -5,6 +5,7 @@
 #include <memory>
 #include <random>
 #include <unordered_map>
+#include <iomanip>
 
 /**
  * @brief Demonstrates how to use the BestMoveEngine to determine optimal poker moves.
@@ -19,13 +20,13 @@ int main() {
     std::mt19937 rng(std::random_device{}());
     
     // Create players
-    std::vector<PlayerId> players = {PlayerId(1), PlayerId(2), PlayerId(3)};
+    std::vector<PlayerId> players = {PlayerId("player1"), PlayerId("player2"), PlayerId("player3")};
     
     // Set initial chip stacks
     auto chipStacks = std::make_unique<std::unordered_map<PlayerId, int>>();
-    chipStacks->emplace(PlayerId(1), 1000);  // Our player
-    chipStacks->emplace(PlayerId(2), 1000);  // Opponent 1
-    chipStacks->emplace(PlayerId(3), 1000);  // Opponent 2
+    chipStacks->emplace(PlayerId("player1"), 1000);  // Our player
+    chipStacks->emplace(PlayerId("player2"), 1000);  // Opponent 1
+    chipStacks->emplace(PlayerId("player3"), 1000);  // Opponent 2
     
     // Create game
     Game game(players, std::move(chipStacks), rng);
@@ -33,7 +34,7 @@ int main() {
     // Create the best move engine
     BestMoveEngine engine(5000, 0.6);  // 5000 Monte Carlo samples, moderate aggression
     
-    PlayerId ourPlayer = PlayerId(1);
+    PlayerId ourPlayer = PlayerId("player1");
     
     std::cout << "\n--- Game State Analysis ---" << std::endl;
     std::cout << "Players in hand: " << game.getNumActiveOpponents(ourPlayer) + 1 << std::endl;

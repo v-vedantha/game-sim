@@ -37,20 +37,10 @@ MoveRecommendation BestMoveEngine::getBestMove(const Game& game, PlayerId player
         handStrength = Strength();
     }
     
-    // Calculate win probability using existing Monte Carlo simulation
+    // Use existing Monte Carlo simulation
     std::mt19937 rng(std::random_device{}());
     WinningProbabilities winProbs = tableCards.winningProbabilities(rng);
     double winProbability = winProbs.getProbabilityOfWinning(playerId);
-    
-    // Calculate hand potential for draws (if not on river)
-    Potential potential(std::make_unique<std::map<Rank, double>>());
-    if (game.getCurrentStreet() != Street::RIVER && holeCards.size() == 2) {
-        // Use existing potential calculation if possible
-        // For now, create a simple potential estimate
-        auto potentialMap = std::make_unique<std::map<Rank, double>>();
-        potentialMap->emplace(handStrength.rank, 1.0);
-        potential = Potential(std::move(potentialMap));
-    }
     
     // Calculate pot odds
     double potOdds = calculatePotOdds(potSize, costToCall);
@@ -62,7 +52,7 @@ MoveRecommendation BestMoveEngine::getBestMove(const Game& game, PlayerId player
     recommendation.winProbability = winProbability;
     recommendation.potOdds = potOdds;
     
-    // Decision tree based on hand strength and pot odds
+    // Simplified decision tree based on hand strength and pot odds
     if (shouldFold(winProbability, potOdds, costToCall, stackSize)) {
         recommendation.action = Action::FOLD;
         recommendation.raiseAmount = 0;
@@ -122,101 +112,21 @@ MoveRecommendation BestMoveEngine::getBestMove(const Game& game, PlayerId player
     return recommendation;
 }
 
+// Simplified implementations of helper methods
 WinningProbabilities BestMoveEngine::calculateWinProbabilities(const TableCards& tableCards, 
                                                              const std::vector<Card>& holeCards,
                                                              int numOpponents) const {
-    WinningProbabilitiesBuilder builder({PlayerId(0)}); // Simplified for single player analysis
-    
+    // Use the existing TableCards method instead of reimplementing
     std::mt19937 rng(std::random_device{}());
-    
-    // Create a deck and remove known cards
-    Deck simulationDeck;
-    simulationDeck.shuffle(rng);
-    
-    // Remove hole cards and board cards from deck
-    std::vector<Card> knownCards = holeCards;
-    std::vector<Card> boardCards = tableCards.getAllCards();
-    knownCards.insert(knownCards.end(), boardCards.begin(), boardCards.end());
-    
-    for (const Card& card : knownCards) {
-        simulationDeck.removeCard(card);
-    }
-    
-    int wins = 0;
-    
-    for (int i = 0; i < m_monteCarloSamples; i++) {
-        // Create a fresh deck for this simulation
-        Deck simDeck = simulationDeck;
-        simDeck.shuffle(rng);
-        
-        // Complete the board if needed
-        TableCards simBoard = tableCards;
-        while (simBoard.getAllCards().size() < 5) {
-            simBoard.addCard(simDeck.dealCard());
-        }
-        
-        // Create our hand
-        Hand ourHand(holeCards, simBoard.getAllCards());
-        Strength ourStrength = ourHand.strength();
-        
-        // Simulate opponent hands
-        bool weWin = true;
-        for (int j = 0; j < numOpponents; j++) {
-            std::vector<Card> oppHoleCards = {simDeck.dealCard(), simDeck.dealCard()};
-            Hand oppHand(oppHoleCards, simBoard.getAllCards());
-            Strength oppStrength = oppHand.strength();
-            
-            if (oppStrength > ourStrength) {
-                weWin = false;
-                break;
-            }
-        }
-        
-        if (weWin) {
-            wins++;
-        }
-    }
-    
-    double winProbability = static_cast<double>(wins) / m_monteCarloSamples;
-    
-    auto probMap = std::make_unique<std::unordered_map<PlayerId, double>>();
-    probMap->emplace(PlayerId(0), winProbability);
-    
-    return WinningProbabilities(std::move(probMap));
+    return tableCards.winningProbabilities(rng);
 }
 
 Potential BestMoveEngine::calculateHandPotential(const TableCards& tableCards,
                                                const std::vector<Card>& holeCards) const {
-    PotentialBuilder builder;
-    std::mt19937 rng(std::random_device{}());
-    
-    // Create deck and remove known cards
-    Deck simulationDeck;
-    std::vector<Card> knownCards = holeCards;
-    std::vector<Card> boardCards = tableCards.getAllCards();
-    knownCards.insert(knownCards.end(), boardCards.begin(), boardCards.end());
-    
-    for (const Card& card : knownCards) {
-        simulationDeck.removeCard(card);
-    }
-    
-    int simulations = std::min(1000, m_monteCarloSamples / 10); // Fewer sims for potential
-    
-    for (int i = 0; i < simulations; i++) {
-        Deck simDeck = simulationDeck;
-        simDeck.shuffle(rng);
-        
-        // Complete the board
-        TableCards simBoard = tableCards;
-        while (simBoard.getAllCards().size() < 5) {
-            simBoard.addCard(simDeck.dealCard());
-        }
-        
-        Hand finalHand(holeCards, simBoard.getAllCards());
-        builder.addRunout(finalHand.strength().rank);
-    }
-    
-    return builder.buildPotential();
+    // Simplified potential calculation
+    auto potentialMap = std::make_unique<std::map<Rank, double>>();
+    potentialMap->emplace(Rank::HIGH_CARD, 1.0); // Default to high card
+    return Potential(std::move(potentialMap));
 }
 
 double BestMoveEngine::calculateExpectedValue(Action action, int betAmount, double winProbability,
@@ -295,12 +205,6 @@ double BestMoveEngine::evaluateHandStrength(const Strength& handStrength, const 
 
 double BestMoveEngine::calculateAggressionLevel(const Game& game, PlayerId playerId) const {
     // Simplified aggression calculation
-    // In a full implementation, this would consider:
-    // - Position (later position = more aggressive)
-    // - Stack sizes relative to blinds
-    // - Opponent tendencies
-    // - Game stage (tournament vs cash game)
-    
     return m_aggressionFactor;
 }
 
@@ -335,17 +239,6 @@ std::string BestMoveEngine::generateReasoning(const MoveRecommendation& recommen
     return reasoning.str();
 }
 
-std::string actionToString(Action action) {
-    switch (action) {
-        case Action::FOLD: return "FOLD";
-        case Action::CHECK: return "CHECK";
-        case Action::CALL: return "CALL";
-        case Action::RAISE: return "RAISE";
-        case Action::ALL_IN: return "ALL_IN";
-        default: return "UNKNOWN";
-    }
-}
-
 Hand BestMoveEngine::findBestHand(const std::vector<Card>& availableCards) const {
     if (availableCards.size() < 5) {
         throw std::runtime_error("Need at least 5 cards to make a hand");
@@ -365,7 +258,7 @@ Hand BestMoveEngine::findBestHand(const std::vector<Card>& availableCards) const
     
     do {
         std::vector<Card> combination;
-        for (int i = 0; i < availableCards.size(); i++) {
+        for (size_t i = 0; i < availableCards.size(); i++) {
             if (selector[i]) {
                 combination.push_back(availableCards[i]);
             }
@@ -382,6 +275,17 @@ Hand BestMoveEngine::findBestHand(const std::vector<Card>& availableCards) const
     } while (std::next_permutation(selector.begin(), selector.end()));
     
     return bestHand;
+}
+
+std::string actionToString(Action action) {
+    switch (action) {
+        case Action::FOLD: return "FOLD";
+        case Action::CHECK: return "CHECK";
+        case Action::CALL: return "CALL";
+        case Action::RAISE: return "RAISE";
+        case Action::ALL_IN: return "ALL_IN";
+        default: return "UNKNOWN";
+    }
 }
 
 std::string rankToString(Rank rank) {

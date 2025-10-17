@@ -3,6 +3,7 @@
 #include <map>
 #include <memory>
 #include <vector>
+#include <unordered_map>
 
 /**
  * @brief This class reflects the probabilities each player has a chance of

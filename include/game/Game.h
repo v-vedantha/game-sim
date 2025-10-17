@@ -4,6 +4,7 @@
 #include "TableCards.h"
 #include <map>
 #include <memory>
+#include <unordered_map>
 
 class Player;
 
@@ -92,7 +93,7 @@ class Game {
      * @param playerId The player
      * @return int     Their stack
      */
-    int stack(PlayerId playerId);
+    int stack(PlayerId playerId) const;
 
     /**
      * @brief Gets the current table cards for analysis.

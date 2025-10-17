@@ -4,6 +4,7 @@
 #include "Strength.h"
 #include <cassert>
 #include <ostream>
+#include <stdexcept>
 
 Street nextStreet(Street street) {
     switch (street) {
@@ -39,7 +40,7 @@ void Board::addCards(std::vector<Card> cards) {
 
 int Board::size() { return cards.size(); }
 
-std::vector<Card> Board::getCards() { return cards; }
+std::vector<Card> Board::getCards() const { return cards; }
 
 std::map<Street, int> totalCardsAtStreet = {
     {Street::FLOP, 3},

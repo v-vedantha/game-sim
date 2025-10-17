@@ -6,6 +6,7 @@
 #include "Strength.h"
 #include "PlayerId.h"
 #include "TableCards.h"
+#include "Hand.h"
 #include <memory>
 #include <string>
 

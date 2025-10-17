@@ -11,13 +11,13 @@ protected:
         rng.seed(42);  // Fixed seed for reproducible tests
         
         // Create players
-        players = {PlayerId(1), PlayerId(2), PlayerId(3)};
+        players = {PlayerId("player1"), PlayerId("player2"), PlayerId("player3")};
         
         // Set initial chip stacks
         auto chipStacks = std::make_unique<std::unordered_map<PlayerId, int>>();
-        chipStacks->emplace(PlayerId(1), 1000);
-        chipStacks->emplace(PlayerId(2), 1000);
-        chipStacks->emplace(PlayerId(3), 1000);
+        chipStacks->emplace(PlayerId("player1"), 1000);
+        chipStacks->emplace(PlayerId("player2"), 1000);
+        chipStacks->emplace(PlayerId("player3"), 1000);
         
         game = std::make_unique<Game>(players, std::move(chipStacks), rng);
         engine = std::make_unique<BestMoveEngine>(1000, 0.5);  // Fewer samples for faster tests
@@ -30,7 +30,7 @@ protected:
 };
 
 TEST_F(BestMoveEngineTest, CanGetRecommendation) {
-    PlayerId testPlayer = PlayerId(1);
+    PlayerId testPlayer = PlayerId("player1");
     
     MoveRecommendation recommendation = engine->getBestMove(*game, testPlayer);
     
@@ -54,7 +54,7 @@ TEST_F(BestMoveEngineTest, CanGetRecommendation) {
 }
 
 TEST_F(BestMoveEngineTest, PreflopRecommendation) {
-    PlayerId testPlayer = PlayerId(1);
+    PlayerId testPlayer = PlayerId("player1");
     
     // Should be on preflop initially
     EXPECT_EQ(game->getCurrentStreet(), Street::PREFLOP);
@@ -72,7 +72,7 @@ TEST_F(BestMoveEngineTest, PreflopRecommendation) {
 }
 
 TEST_F(BestMoveEngineTest, StackSizeConsideration) {
-    PlayerId testPlayer = PlayerId(1);
+    PlayerId testPlayer = PlayerId("player1");
     
     // Test with different aggression levels
     BestMoveEngine aggressiveEngine(1000, 0.9);

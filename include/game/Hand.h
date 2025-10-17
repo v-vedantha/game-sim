@@ -1,6 +1,7 @@
 #pragma once
 #include "Card.h"
 #include "Strength.h"
+#include <array>
 #include <set>
 #include <vector>
 
