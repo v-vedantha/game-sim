@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_library(PokerLib Bets.cpp
                      BettingRound.cpp
+                     BestMoveEngine.cpp
                      Board.cpp
                      Card.cpp
                      CardParser.cpp

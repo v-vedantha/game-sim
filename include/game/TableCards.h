@@ -5,6 +5,7 @@
 #include "HoleCards.h"
 #include "PlayerId.h"
 #include "WinningProbabilities.h"
+#include <unordered_map>
 
 /**
  * @brief Table cards represents all the cards in a game of poker. This includes
@@ -52,7 +53,7 @@ class TableCards {
      * simulation.
      * @return WinningProbabilities
      */
-    WinningProbabilities winningProbabilities(std::mt19937 &rng);
+    WinningProbabilities winningProbabilities(std::mt19937 &rng) const;
 
     /**
      * @brief Once all the cards have been dealt, this function can be called to
@@ -91,6 +92,21 @@ class TableCards {
      * @param cards
      */
     void dealToBoard(std::vector<Card> cards);
+
+    /**
+     * @brief Gets the hole cards for a specific player.
+     *
+     * @param playerId The player whose hole cards to retrieve
+     * @return std::vector<Card> The player's hole cards
+     */
+    std::vector<Card> getHoleCards(PlayerId playerId) const;
+
+    /**
+     * @brief Gets all board cards currently dealt.
+     *
+     * @return std::vector<Card> The board cards
+     */
+    std::vector<Card> getBoardCards() const;
 
   private:
     /**

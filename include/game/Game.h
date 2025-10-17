@@ -4,6 +4,7 @@
 #include "TableCards.h"
 #include <map>
 #include <memory>
+#include <unordered_map>
 
 class Player;
 
@@ -92,7 +93,44 @@ class Game {
      * @param playerId The player
      * @return int     Their stack
      */
-    int stack(PlayerId playerId);
+    int stack(PlayerId playerId) const;
+
+    /**
+     * @brief Gets the current table cards for analysis.
+     *
+     * @return const TableCards& Reference to the table cards
+     */
+    const TableCards& getTableCards() const;
+
+    /**
+     * @brief Gets the amount needed to call the current bet for a specific player.
+     *
+     * @param playerId The player
+     * @return int Amount needed to call
+     */
+    int getCostToCall(PlayerId playerId) const;
+
+    /**
+     * @brief Gets the current pot size.
+     *
+     * @return int Current pot size
+     */
+    int getPotSize() const;
+
+    /**
+     * @brief Gets the number of active opponents for a specific player.
+     *
+     * @param playerId The player
+     * @return int Number of active opponents
+     */
+    int getNumActiveOpponents(PlayerId playerId) const;
+
+    /**
+     * @brief Gets the current street of the game.
+     *
+     * @return Street Current street
+     */
+    Street getCurrentStreet() const;
 
   private:
     std::vector<std::weak_ptr<PlayerId>> players;

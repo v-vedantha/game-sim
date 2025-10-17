@@ -69,4 +69,29 @@ void Game::allIn(PlayerId playerId) {
     bets.allIn(playerId);
 }
 
-int Game::stack(PlayerId playerId) { return bets.stack(playerId); }
+int Game::stack(PlayerId playerId) const { 
+    // We need to cast away const to call the non-const bets method
+    // This is a design limitation that should be fixed in the Bets class
+    return const_cast<Game*>(this)->bets.stack(playerId); 
+}
+
+const TableCards& Game::getTableCards() const { return tableCards; }
+
+int Game::getCostToCall(PlayerId playerId) const {
+    // Similar const-casting needed here
+    Game* mutableThis = const_cast<Game*>(this);
+    return mutableThis->bets.getCallingAmount() - mutableThis->bets.getAmountPutIn(playerId);
+}
+
+int Game::getPotSize() const {
+    // This is a simplified implementation - in a real scenario you'd track total pot
+    // For now, estimate based on calling amount and number of players
+    Game* mutableThis = const_cast<Game*>(this);
+    return mutableThis->bets.getCallingAmount() * playersInHand->getPlayersStillInHand().size();
+}
+
+int Game::getNumActiveOpponents(PlayerId playerId) const {
+    return playersInHand->getPlayersStillInHand().size() - 1; // All players except the specified player
+}
+
+Street Game::getCurrentStreet() const { return street; }

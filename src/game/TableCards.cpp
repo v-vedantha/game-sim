@@ -81,7 +81,7 @@ std::vector<PlayerId> TableCards::getWinners() { return getWinners(players); }
 
 void TableCards::shuffleDeck(std::mt19937 &rng) { deck.shuffle(rng); }
 
-WinningProbabilities TableCards::winningProbabilities(std::mt19937 &rng) {
+WinningProbabilities TableCards::winningProbabilities(std::mt19937 &rng) const {
     // Our strategy for figuring out the odds of each player winning the hand is
     // to run the board out to completion several times, and figure out how
     // often each player wins.
@@ -106,4 +106,16 @@ WinningProbabilities TableCards::winningProbabilities(std::mt19937 &rng) {
     }
 
     return winningProbabilitiesBuilder.winningProbabilities();
+}
+
+std::vector<Card> TableCards::getHoleCards(PlayerId playerId) const {
+    auto it = holeCards.find(playerId);
+    if (it != holeCards.end()) {
+        return it->second.getCards();
+    }
+    return std::vector<Card>();  // Return empty if player not found
+}
+
+std::vector<Card> TableCards::getBoardCards() const {
+    return board.getCards();
 }

@@ -101,3 +101,7 @@ Potential HoleCards::evaluatePotential(Board &board, Street street,
     }
     return potentialBuilder.buildPotential();
 }
+
+std::vector<Card> HoleCards::getCards() const {
+    return cards;
+}

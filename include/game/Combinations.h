@@ -1,6 +1,7 @@
 #pragma once
 #include "Card.h"
 #include <vector>
+#include <cstdint>
 
 /**
  * @brief Generates all possible numToChoose size combinations of the input

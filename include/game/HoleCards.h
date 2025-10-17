@@ -79,6 +79,13 @@ class HoleCards {
      */
     Potential evaluatePotential(Board &board, Street street, std::mt19937 &rng);
 
+    /**
+     * @brief Gets the cards in this hole cards object.
+     *
+     * @return std::vector<Card> The hole cards
+     */
+    std::vector<Card> getCards() const;
+
   private:
     std::vector<Card> cards;
 };

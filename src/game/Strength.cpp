@@ -4,6 +4,7 @@
 #include <map>
 #include <ostream>
 #include <string>
+#include <unordered_map>
 
 // Used for pretty printing
 std::unordered_map<Rank, std::string> rankToString = {
