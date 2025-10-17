@@ -16,6 +16,10 @@ namespace beast = boost::beast;
 namespace http = beast::http;
 namespace asio = boost::asio;
 
+Connection::Connection() {
+    // Constructor implementation
+}
+
 int Connection::sendMessage(const std::string &message) {
     try {
         // Create I/O context

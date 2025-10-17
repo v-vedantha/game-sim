@@ -1,0 +1,3 @@
+/workspace/src/cli/build_standalone/CMakeFiles/poker_cli.dir
+/workspace/src/cli/build_standalone/CMakeFiles/edit_cache.dir
+/workspace/src/cli/build_standalone/CMakeFiles/rebuild_cache.dir

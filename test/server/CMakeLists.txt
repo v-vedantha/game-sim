@@ -4,7 +4,7 @@ project(my_project)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Boost 1.87) 
+find_package(Boost 1.83) 
 
 add_executable(
     ServerTest GameLifecycle.cpp)
