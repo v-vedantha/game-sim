@@ -107,3 +107,15 @@ WinningProbabilities TableCards::winningProbabilities(std::mt19937 &rng) {
 
     return winningProbabilitiesBuilder.winningProbabilities();
 }
+
+std::vector<Card> TableCards::getHoleCards(PlayerId playerId) const {
+    auto it = holeCards.find(playerId);
+    if (it != holeCards.end()) {
+        return it->second.getCards();
+    }
+    return std::vector<Card>();  // Return empty if player not found
+}
+
+std::vector<Card> TableCards::getBoardCards() const {
+    return board.getCards();
+}

@@ -92,6 +92,21 @@ class TableCards {
      */
     void dealToBoard(std::vector<Card> cards);
 
+    /**
+     * @brief Gets the hole cards for a specific player.
+     *
+     * @param playerId The player whose hole cards to retrieve
+     * @return std::vector<Card> The player's hole cards
+     */
+    std::vector<Card> getHoleCards(PlayerId playerId) const;
+
+    /**
+     * @brief Gets all board cards currently dealt.
+     *
+     * @return std::vector<Card> The board cards
+     */
+    std::vector<Card> getBoardCards() const;
+
   private:
     /**
      * @brief All the players in the hand. Meant to be set once in the

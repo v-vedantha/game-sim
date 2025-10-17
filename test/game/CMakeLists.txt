@@ -12,6 +12,7 @@ add_library(TestLib  TestUtils.cpp )
 
 add_executable(
   CardParserTest
+  BestMoveEngineTest.cpp
   CardParserTest.cpp
   HandTest.cpp
   GameOddsTest.cpp

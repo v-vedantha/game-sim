@@ -70,3 +70,21 @@ void Game::allIn(PlayerId playerId) {
 }
 
 int Game::stack(PlayerId playerId) { return bets.stack(playerId); }
+
+const TableCards& Game::getTableCards() const { return tableCards; }
+
+int Game::getCostToCall(PlayerId playerId) const {
+    return bets.getCallingAmount() - bets.getAmountPutIn(playerId);
+}
+
+int Game::getPotSize() const {
+    // This is a simplified implementation - in a real scenario you'd track total pot
+    // For now, estimate based on calling amount and number of players
+    return bets.getCallingAmount() * playersInHand->size();
+}
+
+int Game::getNumActiveOpponents(PlayerId playerId) const {
+    return playersInHand->size() - 1; // All players except the specified player
+}
+
+Street Game::getCurrentStreet() const { return street; }
