@@ -24,4 +24,15 @@ class Shell {
      */
     Command userCommand();
 };
+
+class TableModel {};
+
+class TableView {};
+
+class TableController {};
+
+class HoleCardsModel {};
+class HoleCardsView {};
+class HoleCardsController {};
+
 } // namespace cli

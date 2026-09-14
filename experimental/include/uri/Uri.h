@@ -31,13 +31,6 @@ class Uri {
     Uri(const std::string &format);
 
     /**
-     * @brief Default constructor to make this easier to work with. Leaves the
-     * object in an undefined state.
-     *
-     */
-    Uri();
-
-    /**
      * @brief Parses the dynamic components of a uri, returning a map of
      * component name -> component value.
      * Assumes that we can parse the given uri.

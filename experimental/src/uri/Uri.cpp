@@ -11,9 +11,11 @@ std::ostream &operator<<(std::ostream &os, const Component &component) {
     return os;
 }
 
+// A format consists of something like /game/{gameId}
 std::vector<Component> parseFormat(const std::string &format) {
     std::vector<Component> components;
-    std::regex segmentRegex(R"(/(\{?(\w+)\}?))"); // Regex to match each segment
+    // Each segment is a one part of the format. For example /game or /{gameId}
+    std::regex segmentRegex(R"(/(\{?(\w+)\}?))");
     std::sregex_iterator it(format.begin(), format.end(), segmentRegex);
     std::sregex_iterator end;
 
@@ -39,6 +41,8 @@ struct ParsedUri {
     std::map<std::string, std::string> query_params;
 };
 
+// A uri consists of an path and query parameters. Example
+// /game/123123?key=value&name=jacob
 ParsedUri parseUri(const std::string &uri) {
     ParsedUri result;
 
@@ -69,8 +73,6 @@ ParsedUri parseUri(const std::string &uri) {
 
     return result;
 }
-
-Uri::Uri() { Uri("/"); }
 
 Uri::Uri(const std::string &uri) {
     m_uri = uri;
